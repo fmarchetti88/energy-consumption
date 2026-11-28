@@ -1,0 +1,11 @@
+bin/
+obj/
+node_modules/
+dist/
+.angular/
+*.user
+.vs/
+.idea/
+TestResults/
+appsettings.*.local.json
+.env

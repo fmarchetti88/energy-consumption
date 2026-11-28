@@ -1,0 +1,23 @@
+# Blueprint Render: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: energy-consumption
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      # Stringa di connessione MySQL, es.
+      # Server=host;Port=3306;Database=energy;User ID=utente;Password=***;SslMode=Required;
+      - key: ConnectionStrings__Default
+        sync: false
+      # Chiave di firma dei token JWT: generata da Render
+      - key: Jwt__Secret
+        generateValue: true
+      # Utente creato al primo avvio (solo se il database non ha utenti)
+      - key: ADMIN_USERNAME
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
